@@ -1,45 +1,25 @@
-# DoubtRoom 🚀
+# Doubtroom
 
-<div align="center">
-  <img src="./frontend/src/assets/placeholder.png" alt="DoubtRoom Logo" height="300" />
-</div>
+**A gamified Q&A platform for students, used by 150+ students and 5 faculty at NIT Agartala.** Students ask and answer doubts, vote on answers, and earn points, streaks and badges on college leaderboards.
 
-<p align="center">
-  <strong>A modern, real-time platform for students to ask and answer doubts, share knowledge, and connect with peers.</strong>
-</p>
+**[Live site](https://www.doubtroom.com/)** · built end to end by [Abhiram Sankarasetty](https://github.com/mrhat05), from schema design to deployment.
 
-<p align="center">
-  <a href="#-demo">Live Demo</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-setup">Local Setup</a>
-</p>
+<!-- TODO (Abhi): add 2-3 screenshots or a short GIF of the live app here: asking a question, answering, the leaderboard. -->
 
 ---
 
-## 🎥 Demo
+## Highlights
 
-**[Link to Live Site](https://www.doubtroom.com/)**
+| Area | What it does | Deep dive |
+| --- | --- | --- |
+| Testing and CI | 82 automated API and unit tests (Vitest, Supertest, in-memory MongoDB replica set), coverage gates in GitHub Actions | [01-testing](docs/understanding/01-testing.md) |
+| Real-time notifications | JWT-authenticated Socket.IO with per-user rooms and a persistent inbox | [02-realtime-notifications](docs/understanding/02-realtime-notifications.md) |
+| Duplicate detection | Text embeddings and vector search flag a question that has already been asked | [03-semantic-duplicate-detection](docs/understanding/03-semantic-duplicate-detection.md) |
+| Leaderboards | Redis sorted sets with O(log N) rank queries; MongoDB stays the source of truth | [04-leaderboard-badges](docs/understanding/04-leaderboard-badges.md) |
+| Search | Typo-tolerant full-text search and autocomplete | [05-search](docs/understanding/05-search.md) |
+| Ops | Multi-stage Docker builds, docker-compose, structured logging (pino), health checks | [06-docker-observability](docs/understanding/06-docker-observability.md) |
 
-<!-- TODO: add real screen recordings/screenshots of the deployed app here
-     (auth flow, asking a question, answering, streaks/flashcards). -->
-
-
----
-
-## ✨ Features
-
-DoubtRoom is packed with features to facilitate a seamless learning experience:
-
-*   **🙋‍♀️ Ask & Answer:** Users can post questions with rich text, images, and tags. Others can provide detailed answers.
-*   **💬 Comments & Discussions:** Engage in discussions on questions and answers.
-*   **🔼/🔽 Upvote/Downvote:** Vote on the quality of answers to highlight the best solutions.
-*   **🔍 Powerful Search:** Easily find questions on specific topics.
-*   **👤 User Profiles:** View user activity, including questions asked and answered.
-*   **🔔 Notifications:** Get notified about answers and comments on your questions. (Future Scope)
-*   **🔒 Secure Authentication:** JWT-based authentication with password encryption and Google OAuth.
-*   **🖼️ Image Uploads:** Cloudinary integration for hosting images in questions and answers.
-*   **✉️ Email Notifications:** OTP verification and password reset via email.
+Also: JWT + Google OAuth sign-in, per-route rate limiting, Cloudinary image uploads, and OTP email verification and password reset.
 
 ---
 
@@ -101,7 +81,7 @@ Follow these instructions to set up the project locally on your machine.
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/Doubtroom.git
+git clone https://github.com/mrhat05/Doubtroom.git
 cd Doubtroom
 ```
 
